@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dao of Play — cozy sorting games</title>
+  <meta name="description" content="Dao of Play is a small studio making cozy sorting games. The Little Market and Penguin Shop are in development.">
+  <meta property="og:title" content="Dao of Play">
+  <meta property="og:description" content="Find your own way to play. Cozy sorting games from a small studio.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mitohacker.github.io/">
+  <meta property="og:image" content="https://mitohacker.github.io/assets/logo-seal.png">
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Noto+Serif+SC:wght@600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f6efe3;
+      --paper: #fffdf8;
+      --ink: #1c2a28;
+      --muted: #5b6a66;
+      --line: #d9cfc0;
+      --green: #1c4038;
+      --teal: #1c4048;
+      --seal: #c44536;
+      --ivory: #faf4e8;
+      --shadow: 0 18px 40px rgba(28, 42, 40, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 480px at 8% -8%, #efe4cf 0%, transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, #e7d5d0 0%, transparent 48%),
+        var(--cream);
+      font: 17px/1.55 "Source Sans 3", "Segoe UI", sans-serif;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--green); }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 239, 227, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+    .brand-name {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    .brand-cn {
+      font-family: "Noto Serif SC", serif;
+      color: var(--seal);
+      font-size: 15px;
+      margin-left: 6px;
+    }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--ink); }
+    main { max-width: 1120px; margin: 0 auto; padding: 36px 24px 72px; }
+    .hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 36px;
+      align-items: center;
+      padding: 28px 0 48px;
+    }
+    .hero img {
+      width: 168px;
+      height: 168px;
+      filter: drop-shadow(0 16px 28px rgba(196, 69, 54, 0.22));
+    }
+    h1, h2, h3 { font-family: Fraunces, Georgia, serif; margin: 0 0 10px; }
+    h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.08; }
+    h2 { font-size: clamp(28px, 4vw, 38px); }
+    .kicker {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--seal);
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .lede { max-width: 54ch; color: var(--muted); margin: 0 0 22px; font-size: 19px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-primary { background: var(--green); color: var(--ivory); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    section { margin: 28px 0 64px; }
+    .games {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    .game {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .game img.cover {
+      width: 100%;
+      aspect-ratio: 63 / 50;
+      object-fit: cover;
+    }
+    .game-body { padding: 20px 22px 22px; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #f6ead8;
+      color: #8a5a2b;
+      margin-bottom: 8px;
+    }
+    .game p { color: var(--muted); margin: 0 0 12px; }
+    .game ul { margin: 0 0 16px; padding-left: 18px; color: var(--ink); }
+    .shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+    .shots a {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111;
+    }
+    .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+    .card p { color: var(--muted); margin: 0 0 12px; }
+    .card p:last-child { margin-bottom: 0; }
+    footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 48px;
+      color: var(--muted);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--muted); }
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 16, 15, 0.88);
+      z-index: 50;
+      place-items: center;
+      padding: 24px;
+    }
+    #lightbox.open { display: grid; }
+    #lightbox img { max-width: min(1400px, 94vw); max-height: 90vh; border-radius: 8px; }
+    @media (max-width: 860px) {
+      .hero, .games, .about-grid { grid-template-columns: 1fr; }
+      .hero { text-align: left; }
+      .hero img { width: 112px; height: 112px; }
+      .bar { padding: 10px 16px; }
+      nav { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#top">
+        <img src="assets/logo-seal.png" alt="Dao of Play seal">
+        <span class="brand-name">DAO OF PLAY <span class="brand-cn">玩道</span></span>
+      </a>
+      <nav>
+        <a href="#games">Games</a>
+        <a href="#about">Studio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="assets/logo-seal.png" alt="Dao of Play logo: a vermilion seal with a winding path and a player">
+      <div>
+        <p class="kicker">Game studio</p>
+        <h1>Dao of Play</h1>
+        <p class="lede">Find your own way to play. We make cozy sorting games about looking closely and putting things where they belong.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#games">See the games</a>
+          <a class="btn btn-ghost" href="https://daoofplay.itch.io/">itch.io</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="games">
+      <p class="kicker">In development</p>
+      <h2>Two sorting games</h2>
+      <p class="lede">A colorful 2D market and a 3D toy shop. Same quiet satisfaction: pick something up, find its row, finish the shelf.</p>
+      <div class="games">
+        <article class="game" id="little-market">
+          <img class="cover" src="assets/little-market-cover.jpg" alt="The Little Market cover: scattered groceries below wooden shelves">
+          <div class="game-body">
+            <span class="pill">2D · puzzle · in development</span>
+            <h3>The Little Market</h3>
+            <p>A little order. One shelf at a time. Turn a floor full of groceries into tidy shelves, earn coins, and upgrade your bag.</p>
+            <ul>
+              <li>Match scattered groceries to their shelf rows.</li>
+              <li>Earn coins for placing items and finishing rows.</li>
+              <li>Expand your bag and unlock sorting upgrades.</li>
+              <li>Save and return to your cleanup later.</li>
+            </ul>
+            <div class="shots">
+              <a href="assets/little-market-1.jpg" data-full><img src="assets/little-market-1.jpg" alt="The Little Market: groceries on the floor and mostly empty shelves"></a>
+              <a href="assets/little-market-2.jpg" data-full><img src="assets/little-market-2.jpg" alt="The Little Market: holding an item toward a matching row"></a>
+              <a href="assets/little-market-3.jpg" data-full><img src="assets/little-market-3.jpg" alt="The Little Market: a crowded floor of mixed groceries"></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="game" id="penguin-shop">
+          <img class="cover" src="assets/penguin-shop-cover.jpg" alt="Penguin Shop cover: a row of folk penguin toys on a shelf">
+          <div class="game-body">
+            <span class="pill">3D · puzzle · in development</span>
+            <h3>Penguin Shop</h3>
+            <p>Every penguin has a place. Walk a cluttered toy shop, pick up little penguin toys, and match each design to its shelf row. No time limit.</p>
+            <ul>
+              <li>Explore a 3D shop of different penguin designs.</li>
+              <li>Match each toy to its shelf row.</li>
+              <li>Earn coins and buy upgrades as you sort.</li>
+              <li>Play at your own pace.</li>
+            </ul>
+            <div class="shots">
+              <a href="assets/penguin-shop-1.jpg" data-full><img src="assets/penguin-shop-1.jpg" alt="Penguin Shop: a completed folk penguin row"></a>
+              <a href="assets/penguin-shop-2.jpg" data-full><img src="assets/penguin-shop-2.jpg" alt="Penguin Shop: a filled shelf of matching penguins"></a>
+              <a href="assets/penguin-shop-3.jpg" data-full><img src="assets/penguin-shop-3.jpg" alt="Penguin Shop: penguins scattered on the shop floor"></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <p class="kicker">玩道</p>
+      <h2>The studio</h2>
+      <div class="about-grid">
+        <article class="card">
+          <p><strong>Dao of Play</strong> is a small studio. The seal is a vermilion stamp with a winding path and a player: find your own way through the mess, one item at a time.</p>
+          <p>We are building sorting games in Godot. Some art begins as generated images and is then edited by hand. Store pages and public builds are still on the way; this site is the studio home in the meantime.</p>
+          <p>Current work is <a href="#little-market">The Little Market</a> and <a href="#penguin-shop">Penguin Shop</a>.</p>
+        </article>
+        <aside class="card" id="contact">
+          <h3>Contact</h3>
+          <p>Follow development on itch.io. Game pages will appear there when they are ready to share.</p>
+          <p><a href="https://daoofplay.itch.io/">daoofplay.itch.io</a><br>
+          <a href="https://github.com/mitohacker">github.com/mitohacker</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Dao of Play · 玩道</span>
+    <span><a href="https://github.com/mitohacker/mitohacker.github.io">Source</a></span>
+  </footer>
+
+  <div id="lightbox" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+  <script>
+    const box = document.getElementById("lightbox");
+    const img = box.querySelector("img");
+    document.querySelectorAll("[data-full]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        img.src = link.getAttribute("href");
+        img.alt = link.querySelector("img")?.alt || "";
+        box.classList.add("open");
+      });
+    });
+    box.addEventListener("click", () => box.classList.remove("open"));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") box.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
