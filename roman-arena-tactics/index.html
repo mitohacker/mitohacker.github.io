@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roman Arena Tactics - Dao of Play</title>
+  <meta name="description" content="Roman Arena Tactics is a prototype from Dao of Play: command Roman soldiers one by one against gladiators, in real time with pause.">
+  <meta property="og:title" content="Roman Arena Tactics">
+  <meta property="og:description" content="Roman Arena Tactics is a prototype from Dao of Play: command Roman soldiers one by one against gladiators, in real time with pause.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daoofplay.com/roman-arena-tactics/">
+  <meta property="og:image" content="https://daoofplay.com/assets/arena-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Noto+Serif+SC:wght@600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header>
+    <div class="in">
+      <a class="brand" href="/"><img src="/assets/logo-seal.png" alt="" width="40" height="40">Dao of Play <span lang="zh">玩道</span></a>
+      <nav aria-label="Main">
+        <a href="/#games">Games</a>
+        <a href="/#studio">Studio</a>
+        <a href="/press.html">Press</a>
+        <a href="/support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band arena">
+      <div class="in">
+        <h1>Roman Arena Tactics</h1>
+        <p class="intro">A prototype of a tactics game with small teams. You command each soldier yourself, in real time, and pause whenever you need to think.</p>
+        <video class="film" controls preload="none" playsinline poster="/assets/arena-clash.jpg" width="1280" height="720" aria-label="Arena battle, 24 against 24">
+          <source src="/assets/arena-battle.mp4" type="video/mp4">
+        </video>
+        <p class="cap">24 against 24, both sides played by the computer. Shows blood. The team sizes were raised for this recording; the standard arena battle is 9 against 10.</p>
+      </div>
+    </section>
+
+    <section class="band cream">
+      <div class="in split top">
+        <div class="text">
+          <h2>How it plays</h2>
+          <ul>
+            <li>Select single soldiers or a group, then draw the line you want them to hold.</li>
+            <li>Shields block from the front, so getting round the side matters.</li>
+            <li>Every soldier gets tired. A long fight is as dangerous as a strong enemy.</li>
+            <li>Throw spears, charge, brace, or close up into a shield wall.</li>
+            <li>Pause, slow time down, or watch the computer play both sides.</li>
+          </ul>
+        </div>
+        <div class="text">
+          <h2>Beyond the arena</h2>
+          <p>Other battles take place in Roman streets, a forum, a crypt, a sewer and a forest. The enemies there include orcs, goblins, ratkin and the undead.</p>
+          <h3>Where it stands</h3>
+          <p>This is an early prototype made in Godot. There is no release date and no download yet.</p>
+          <p>The fighter models were made with an AI tool, the animations come from asset packs, and AI helps write the code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="in">
+        <h2>Screenshots</h2>
+        <div class="shots">
+          <a href="/assets/arena-clash.jpg"><img src="/assets/arena-clash.jpg" alt="Romans and gladiators fighting shield to shield in front of the crowd" width="1600" height="900" loading="lazy"></a>
+          <a href="/assets/arena-melee.jpg"><img src="/assets/arena-melee.jpg" alt="A centurion in the middle of a crowded arena battle" width="1600" height="900" loading="lazy"></a>
+          <a href="/assets/arena-amphitheatre.jpg"><img src="/assets/arena-amphitheatre.jpg" alt="The standard arena battle around a statue, with wooden barriers and columns" width="1600" height="900" loading="lazy"></a>
+          <a href="/assets/arena-forum.jpg"><img src="/assets/arena-forum.jpg" alt="Romans facing a square with columns, market stalls and a statue" width="1600" height="900" loading="lazy"></a>
+          <a href="/assets/arena-street.jpg"><img src="/assets/arena-street.jpg" alt="A fight in a narrow street between Roman houses" width="1600" height="900" loading="lazy"></a>
+          <a href="/assets/arena-forest.jpg"><img src="/assets/arena-forest.jpg" alt="Two groups meeting on a forest road" width="1600" height="900" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <div class="in">
+        <h2>What do you think of it?</h2>
+        <p class="intro">Is a fight this size easy to follow? What would you want to command? Write to <a href="mailto:kevin@daoofplay.com">kevin@daoofplay.com</a>.</p>
+        <div class="row"><a class="btn go" href="https://www.youtube.com/@daoofplay">Follow on YouTube</a><a class="btn" href="/#games">See our other games</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="in">
+      <span>© 2026 Dao of Play</span>
+      <nav aria-label="Footer">
+        <a href="mailto:kevin@daoofplay.com">kevin@daoofplay.com</a>
+        <a href="https://www.youtube.com/@daoofplay">YouTube</a>
+        <a href="https://daoofplay.itch.io/">itch.io</a>
+        <a href="/press.html">Press</a>
+        <a href="/support.html">Support</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="box" aria-label="Enlarged screenshot"><img alt=""></dialog>
+  <script>
+    const box = document.getElementById("box"), big = box.querySelector("img");
+    document.querySelectorAll(".shots a").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      big.src = a.href;
+      big.alt = a.querySelector("img").alt;
+      box.showModal();
+    }));
+    box.addEventListener("click", () => box.close());
+  </script>
+</body>
+</html>

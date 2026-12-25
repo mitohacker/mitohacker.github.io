@@ -54,6 +54,13 @@ nav a:hover { text-decoration: underline; }
 .split p, .text p { margin-top: 14px; max-width: 62ch; }
 .rts { background: #23150f; color: #fff1e2; }
 .rts .btn.go { background: #ff9a3c; border-color: #ff9a3c; color: #23150f; }
+.arena { background: #3d1210; color: #fdeedd; }
+.arena .btn.go { background: #f0b04a; border-color: #f0b04a; color: #3d1210; }
+.arena h1 { font-size: clamp(36px, 5vw, 60px); }
+.intro { margin-top: 14px; font-size: 19px; max-width: 62ch; }
+.cap { margin-top: 12px; font-size: 16px; max-width: 80ch; }
+.split.top { align-items: start; }
+.text h3 { margin-top: 28px; }
 .market img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 100%; }
 .split > img.seal { width: min(220px, 50vw); border-radius: 0; margin: 0 auto; }
 
