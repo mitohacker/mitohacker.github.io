@@ -98,3 +98,9 @@ dt { font-weight: 800; }
   .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .shots img { transition: none; } }
+.signup { margin-top: 32px; max-width: 640px; scroll-margin-top: 90px; }
+.signup p { margin-top: 10px; }
+.signup .row { margin-top: 16px; }
+.signup input { flex: 1 1 240px; min-width: 0; min-height: 48px; padding: 10px 16px; border: 2px solid transparent; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+.signup button { font: inherit; font-weight: 800; cursor: pointer; }
+.signup button:disabled { opacity: .6; cursor: default; }

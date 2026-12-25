@@ -41,6 +41,15 @@
           <source src="/assets/arena-battle.mp4" type="video/mp4">
         </video>
         <p class="cap">24 against 24, both sides played by the computer. Shows blood. The team sizes were raised for this recording; the standard arena battle is 9 against 10.</p>
+        <form class="signup" id="signup" action="https://app.kit.com/forms/10381928/subscriptions" method="post">
+          <h2>Get the first build</h2>
+          <p>Leave your email and I'll write when there is a version to play.</p>
+          <div class="row">
+            <input type="email" name="email_address" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+            <button class="btn go" type="submit">Email me</button>
+          </div>
+          <p class="cap" role="status">News about this game, and new Dao of Play games. Unsubscribe any time. <a href="/privacy.html#email">Privacy</a></p>
+        </form>
       </div>
     </section>
 
@@ -114,5 +123,6 @@
     }));
     box.addEventListener("click", () => box.close());
   </script>
+  <script src="/signup.js" defer></script>
 </body>
 </html>
