@@ -57,6 +57,11 @@ nav a:hover { text-decoration: underline; }
 .arena { background: #3d1210; color: #fdeedd; }
 .arena .btn.go { background: #f0b04a; border-color: #f0b04a; color: #3d1210; }
 .arena h1 { font-size: clamp(36px, 5vw, 60px); }
+.glade { background: #d9ecf7; }
+.glade h1 { font-size: clamp(36px, 5vw, 60px); }
+.glade .btn.go { background: var(--teal); border-color: var(--teal); color: #fff; }
+.split.tall { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); }
+.tall .film { aspect-ratio: 9 / 16; margin-top: 0; }
 .intro { margin-top: 14px; font-size: 19px; max-width: 62ch; }
 .cap { margin-top: 12px; font-size: 16px; max-width: 80ch; }
 .split.top { align-items: start; }
@@ -84,7 +89,8 @@ dt { font-weight: 800; }
 .released .post { display: inline; }
 
 @media (max-width: 800px) {
-  .lead .in, .split { grid-template-columns: minmax(0, 1fr); }
+  .lead .in, .split, .split.tall { grid-template-columns: minmax(0, 1fr); }
+  .tall .film { max-width: 380px; margin: 0 auto; }
   .lead .logo { max-width: 320px; margin: -64px auto 0; }
   .lead .say { padding-top: 0; }
   .facts, .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
