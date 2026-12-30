@@ -45,6 +45,9 @@ nav a:hover { text-decoration: underline; }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 44px; }
 .facts b { display: block; font: 600 clamp(38px, 5vw, 62px)/1 Fredoka, sans-serif; color: var(--yellow); }
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
+.shots.five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.shots.five a { grid-column: span 2; }
+.shots.five a:nth-child(-n+2) { grid-column: span 3; }
 .shots a { border-radius: 10px; overflow: hidden; display: block; }
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .25s; }
 .shots a:hover img { transform: scale(1.03); }
@@ -93,7 +96,9 @@ dt { font-weight: 800; }
   .tall .film { max-width: 380px; margin: 0 auto; }
   .lead .logo { max-width: 320px; margin: -64px auto 0; }
   .lead .say { padding-top: 0; }
-  .facts, .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts, .shots, .shots.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots.five a:nth-child(n) { grid-column: span 1; }
+  .shots.five a:first-child { grid-column: span 2; }
   header .brand span { display: none; }
   nav { gap: 4px 16px; }
 }
